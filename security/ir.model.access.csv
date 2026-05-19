@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_external_order_user,prueba_cun.external.order.user,model_prueba_cun_external_order,sales_team.group_sale_salesman,1,1,1,0
+access_external_order_manager,prueba_cun.external.order.manager,model_prueba_cun_external_order,sales_team.group_sale_manager,1,1,1,1
+access_integration_log_user,prueba_cun.integration.log.user,model_prueba_cun_integration_log,sales_team.group_sale_salesman,1,0,0,0
+access_integration_log_manager,prueba_cun.integration.log.manager,model_prueba_cun_integration_log,sales_team.group_sale_manager,1,1,1,1

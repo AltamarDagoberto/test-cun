@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            API key por defecto. noupdate="1" para que un upgrade del módulo
+            no sobreescriba la key que el cliente haya configurado en producción.
+
+            En un entorno real esto debería:
+              - Generarse aleatorio en la instalación (post_init_hook), o
+              - Quedar vacío y forzar al admin a configurar una antes de usar.
+            Aquí dejo un valor de ejemplo para que la prueba funcione "out of the box".
+        -->
+        <record id="param_api_key" model="ir.config_parameter">
+            <field name="key">prueba_cun.api_key</field>
+            <field name="value">cambiame-en-ajustes-prueba-cun-2026</field>
+        </record>
+    </data>
+</odoo>
