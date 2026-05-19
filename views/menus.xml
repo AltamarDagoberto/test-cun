@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Menú raíz propio para no ensuciar el menú de Ventas con cosas
+        de integración. Operativamente queda más limpio.
+    -->
+    <menuitem id="menu_prueba_cun_root"
+              name="Prueba CUN"
+              sequence="50"
+              web_icon="prueba_cun,static/description/icon.png"/>
+
+    <menuitem id="menu_prueba_cun_orders"
+              name="Órdenes externas"
+              parent="menu_prueba_cun_root"
+              action="action_external_order"
+              sequence="10"/>
+
+    <menuitem id="menu_prueba_cun_logs"
+              name="Bitácora"
+              parent="menu_prueba_cun_root"
+              action="action_integration_log"
+              sequence="20"/>
+
+    <menuitem id="menu_prueba_cun_config"
+              name="Configuración"
+              parent="menu_prueba_cun_root"
+              sequence="90"/>
+
+    <menuitem id="menu_prueba_cun_settings"
+              name="Ajustes"
+              parent="menu_prueba_cun_config"
+              action="action_prueba_cun_settings"
+              sequence="10"/>
+
+</odoo>

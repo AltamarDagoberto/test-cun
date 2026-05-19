@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_integration_log_tree" model="ir.ui.view">
+        <field name="name">prueba_cun.integration.log.tree</field>
+        <field name="model">prueba_cun.integration.log</field>
+        <field name="arch" type="xml">
+            <tree string="Bitácora de integración"
+                  decoration-danger="level == 'error'"
+                  decoration-warning="level == 'warning'"
+                  create="false">
+                <field name="create_date"/>
+                <field name="level"/>
+                <field name="external_id"/>
+                <field name="endpoint"/>
+                <field name="message"/>
+                <field name="http_status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_integration_log_form" model="ir.ui.view">
+        <field name="name">prueba_cun.integration.log.form</field>
+        <field name="model">prueba_cun.integration.log</field>
+        <field name="arch" type="xml">
+            <form string="Evento de bitácora" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="level"/>
+                            <field name="endpoint"/>
+                            <field name="http_status"/>
+                        </group>
+                        <group>
+                            <field name="external_id"/>
+                            <field name="external_order_id"/>
+                        </group>
+                    </group>
+                    <group string="Mensaje">
+                        <field name="message" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Request">
+                            <field name="request_payload" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                        <page string="Response">
+                            <field name="response_payload" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_integration_log_search" model="ir.ui.view">
+        <field name="name">prueba_cun.integration.log.search</field>
+        <field name="model">prueba_cun.integration.log</field>
+        <field name="arch" type="xml">
+            <search string="Bitácora">
+                <field name="external_id"/>
+                <field name="message"/>
+                <field name="endpoint"/>
+                <filter string="Solo errores" name="filter_errors"
+                        domain="[('level', '=', 'error')]"/>
+                <filter string="Advertencias" name="filter_warnings"
+                        domain="[('level', '=', 'warning')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Nivel" name="group_level"
+                            context="{'group_by': 'level'}"/>
+                    <filter string="Endpoint" name="group_endpoint"
+                            context="{'group_by': 'endpoint'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_integration_log" model="ir.actions.act_window">
+        <field name="name">Bitácora de integración</field>
+        <field name="res_model">prueba_cun.integration.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_integration_log_search"/>
+    </record>
+
+</odoo>

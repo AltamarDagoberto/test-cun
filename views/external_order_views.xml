@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista tipo lista -->
+    <record id="view_external_order_tree" model="ir.ui.view">
+        <field name="name">prueba_cun.external.order.tree</field>
+        <field name="model">prueba_cun.external.order</field>
+        <field name="arch" type="xml">
+            <tree string="Órdenes externas"
+                  decoration-success="state == 'done'"
+                  decoration-danger="state == 'error'"
+                  decoration-info="state == 'received'"
+                  decoration-muted="state == 'duplicated'">
+                <field name="external_id"/>
+                <field name="create_date"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <field name="state"/>
+                <field name="processed_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista formulario -->
+    <record id="view_external_order_form" model="ir.ui.view">
+        <field name="name">prueba_cun.external.order.form</field>
+        <field name="model">prueba_cun.external.order</field>
+        <field name="arch" type="xml">
+            <form string="Orden externa">
+                <header>
+                    <button name="action_reprocess"
+                            type="object"
+                            string="Reprocesar"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '=', 'done')]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="received,processing,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-shopping-cart"
+                                attrs="{'invisible': [('sale_order_id', '=', False)]}">
+                            <field name="sale_order_id" widget="statinfo" string="Sale Order"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="external_id" class="oe_edit_only"/>
+                        <h1>
+                            <field name="external_id" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="processed_date"/>
+                        </group>
+                        <group>
+                            <field name="log_count"/>
+                        </group>
+                    </group>
+                    <group string="Error" attrs="{'invisible': [('state', '!=', 'error')]}">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Payload recibido">
+                            <field name="raw_payload" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                        <page string="Bitácora">
+                            <field name="log_ids">
+                                <tree>
+                                    <field name="create_date"/>
+                                    <field name="level"
+                                           decoration-danger="level == 'error'"
+                                           decoration-warning="level == 'warning'"/>
+                                    <field name="message"/>
+                                    <field name="http_status"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda con filtros útiles -->
+    <record id="view_external_order_search" model="ir.ui.view">
+        <field name="name">prueba_cun.external.order.search</field>
+        <field name="model">prueba_cun.external.order</field>
+        <field name="arch" type="xml">
+            <search string="Órdenes externas">
+                <field name="external_id"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <separator/>
+                <filter string="Procesadas" name="filter_done"
+                        domain="[('state', '=', 'done')]"/>
+                <filter string="Con error" name="filter_error"
+                        domain="[('state', '=', 'error')]"/>
+                <filter string="Recibidas (pendientes)" name="filter_received"
+                        domain="[('state', '=', 'received')]"/>
+                <separator/>
+                <filter string="Hoy" name="filter_today"
+                        domain="[('create_date', '&gt;=', datetime.datetime.now().replace(hour=0, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Estado" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Cliente" name="group_partner"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_external_order" model="ir.actions.act_window">
+        <field name="name">Órdenes externas</field>
+        <field name="res_model">prueba_cun.external.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_external_order_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Todavía no se ha recibido ninguna orden externa.
+            </p>
+            <p>
+                Aquí aparecerán las órdenes enviadas al endpoint
+                <code>POST /api/v1/orders</code>.
+            </p>
+        </field>
+    </record>
+
+</odoo>
