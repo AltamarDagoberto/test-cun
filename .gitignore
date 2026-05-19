@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs y temporales
+*.log
+*.tmp
+*.bak
+
+# Odoo
+*.pot
+filestore/
+
+# OS
+Thumbs.db
+desktop.ini
